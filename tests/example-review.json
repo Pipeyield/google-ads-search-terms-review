@@ -1,4 +1,6 @@
 {
+  "export_fingerprint": "48ed2184237b2667",
+  "keyword_scope": "complete",
   "rows": [
     {"id": 1, "bucket": "buyer"},
     {"id": 2, "bucket": "off-target", "exclude_reason": "The search is for a plumbing job."},
