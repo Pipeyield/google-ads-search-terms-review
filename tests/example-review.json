@@ -13,7 +13,6 @@
   ],
   "negatives": [
     {"negative": "jobs", "match_type": "phrase"},
-    {"negative": "plumber jobs", "match_type": "exact"},
     {"negative": "free", "match_type": "phrase"},
     {"negative": "free plumbing video", "match_type": "exact"},
     {"negative": "diy drain repair", "match_type": "exact"},

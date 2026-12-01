@@ -31,6 +31,8 @@ class MethodTests(unittest.TestCase):
     def setUp(self):
         self.summary, self.rows = read_export(EXAMPLE, row_types=EXAMPLE_SUMMARIES)
         self.plan = json.loads(PLAN.read_text(encoding="utf-8"))
+        # A redundant exact proposal, which these tests also audit. The example plan leaves it out.
+        self.plan["negatives"].insert(1, {"negative": "plumber jobs", "match_type": "exact"})
 
     def test_row_count_and_totals_equal_independent_recomputation(self):
         with EXAMPLE.open(newline="", encoding="utf-8") as example:
@@ -1935,10 +1937,9 @@ class TenthReviewTests(unittest.TestCase):
         for digits, expected in ((40, Decimal("1" * 40)), (41, None)):
             summary, _ = self.read_csv(f"Search term,Cost,Currency\njobs,${'1' * digits} ,USD\n")
             self.assertEqual(summary["cost"], expected)
-        readme = (HERE.parent / "README.md").read_text(encoding="utf-8")
-        if "## Known limits" in readme:  # The pack README has no such section. The candidate's does.
-            for part in ("longer than 40 characters", "more than 40 links"):
-                self.assertIn(part, readme)
+        text = (HERE.parent / "docs" / "known-limits.md").read_text(encoding="utf-8")
+        for part in ("longer than 40 characters", "more than 40 links"):
+            self.assertIn(part, text)
 
     def test_the_skill_states_the_tenth_round_rules(self):
         for sentence in ("`Sub-total` or `Sub-totals`", "with or without more text",
