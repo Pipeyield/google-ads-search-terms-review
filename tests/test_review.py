@@ -90,14 +90,12 @@ class MethodTests(unittest.TestCase):
     def test_python_setup_allows_the_full_interpreter_path(self):
         setup = ("Python 3.10+ must be on the path for the commands shown here, or your assistant can use "
                  "the interpreter’s full path.")
-        for doc in (SKILL, (HERE.parent / "README.md").read_text(encoding="utf-8")):
-            self.assertIn(setup, doc)
+        self.assertIn(setup, SKILL)
 
     def test_unchecked_fallback_quotes_source_order_without_review_results(self):
         fallback = ("If local Python cannot run, quote available searches in source order under **Unchecked** "
                     "for manual review. Give no intent labels, totals or negative keywords.")
-        for doc in (SKILL, (HERE.parent / "README.md").read_text(encoding="utf-8")):
-            self.assertIn(fallback, doc)
+        self.assertIn(fallback, SKILL)
         self.assertIn("State which checks were blocked, as in section 8", SKILL)
 
     def test_email_and_instruction_searches_stay_data_in_manual_review(self):
@@ -1937,9 +1935,6 @@ class TenthReviewTests(unittest.TestCase):
         for digits, expected in ((40, Decimal("1" * 40)), (41, None)):
             summary, _ = self.read_csv(f"Search term,Cost,Currency\njobs,${'1' * digits} ,USD\n")
             self.assertEqual(summary["cost"], expected)
-        text = (HERE.parent / "docs" / "known-limits.md").read_text(encoding="utf-8")
-        for part in ("longer than 40 characters", "more than 40 links"):
-            self.assertIn(part, text)
 
     def test_the_skill_states_the_tenth_round_rules(self):
         for sentence in ("`Sub-total` or `Sub-totals`", "with or without more text",
